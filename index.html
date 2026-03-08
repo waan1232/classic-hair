@@ -11,7 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==============================
@@ -31,11 +31,11 @@
       --light-text: #7a6a60;
 
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans:  'Jost', system-ui, sans-serif;
+      --font-sans:  'Montserrat', system-ui, sans-serif;
 
       --section-pad: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
       --radius: 2px;
-      --transition: 0.3s ease;
+      --transition: 0.35s ease;
     }
 
     html { scroll-behavior: smooth; }
@@ -63,9 +63,9 @@
     ============================== */
     .section-label {
       font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.25em;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--taupe);
       display: block;
@@ -82,10 +82,10 @@
     }
 
     .section-subtitle {
-      font-size: 0.95rem;
+      font-size: 0.875rem;
       color: var(--light-text);
       max-width: 42ch;
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     .divider {
@@ -93,6 +93,22 @@
       height: 1px;
       background: var(--blush);
       margin: 1.5rem 0;
+    }
+
+    /* ==============================
+       SCROLL ANIMATION
+    ============================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0s);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ==============================
@@ -106,14 +122,14 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
-      background: rgba(250, 248, 245, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(184, 158, 142, 0.2);
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(184, 158, 142, 0.18);
       transition: box-shadow var(--transition);
     }
 
-    nav.scrolled { box-shadow: 0 2px 24px rgba(44, 36, 32, 0.06); }
+    nav.scrolled { box-shadow: 0 2px 28px rgba(44, 36, 32, 0.07); }
 
     .nav-logo {
       font-family: var(--font-serif);
@@ -130,9 +146,9 @@
     }
 
     .nav-links a {
-      font-size: 0.7rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--light-text);
       transition: color var(--transition);
@@ -141,19 +157,20 @@
     .nav-links a:hover { color: var(--charcoal); }
 
     .nav-cta {
-      font-size: 0.65rem;
-      font-weight: 500;
+      font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       padding: 0.6rem 1.5rem;
       border: 1px solid var(--charcoal);
       color: var(--charcoal);
-      transition: background var(--transition), color var(--transition);
+      transition: background var(--transition), color var(--transition), transform 0.2s ease;
     }
 
     .nav-cta:hover {
       background: var(--charcoal);
       color: var(--cream);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 768px) {
@@ -161,35 +178,58 @@
     }
 
     /* ==============================
-       HERO
+       HERO  — split-screen layout
     ============================== */
     #hero {
       min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      padding-top: 72px; /* nav height */
+    }
+
+    .hero-content {
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 7rem clamp(1.25rem, 5vw, 4rem) 5rem;
+      padding: 5rem clamp(1.5rem, 6vw, 5rem) 5rem clamp(1.25rem, 5vw, 4rem);
       background: var(--warm-white);
+      position: relative;
+    }
+
+    .hero-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 10% 90%, rgba(232, 201, 184, 0.3) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-image-wrap {
       position: relative;
       overflow: hidden;
     }
 
-    #hero::before {
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-image-wrap::after {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 201, 184, 0.35) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201, 169, 110, 0.12) 0%, transparent 55%);
+      background: linear-gradient(to right, rgba(245, 240, 234, 0.15) 0%, transparent 30%);
       pointer-events: none;
     }
 
     .hero-eyebrow {
       font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 500;
+      font-size: 0.6rem;
+      font-weight: 600;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--taupe);
@@ -200,7 +240,7 @@
     .hero-headline {
       font-family: var(--font-serif);
       font-weight: 300;
-      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
       line-height: 1.05;
       color: var(--charcoal);
       margin-bottom: 1.5rem;
@@ -214,10 +254,11 @@
     }
 
     .hero-sub {
-      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-size: clamp(0.85rem, 1.5vw, 0.975rem);
       color: var(--light-text);
-      max-width: 42ch;
-      margin-bottom: 0.6rem;
+      max-width: 38ch;
+      margin-bottom: 0.75rem;
+      line-height: 1.85;
       position: relative;
     }
 
@@ -225,24 +266,43 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.1em;
       color: var(--taupe);
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
       position: relative;
     }
 
-    .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.05em; }
+    .stars { color: var(--gold); letter-spacing: 0.05em; }
 
     .hero-actions {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
-      justify-content: center;
       position: relative;
     }
 
+    @media (max-width: 860px) {
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-image-wrap {
+        height: 55vw;
+        order: -1;
+      }
+
+      .hero-content {
+        padding: 3.5rem clamp(1.25rem, 5vw, 3rem);
+        text-align: left;
+      }
+    }
+
+    /* ==============================
+       BUTTONS
+    ============================== */
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -250,19 +310,23 @@
       background: var(--charcoal);
       color: var(--cream);
       font-family: var(--font-sans);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       padding: 1rem 2.25rem;
       border: 1px solid var(--charcoal);
-      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      transition: background var(--transition), color var(--transition),
+                  border-color var(--transition), transform 0.2s ease,
+                  box-shadow 0.2s ease;
       cursor: pointer;
     }
 
     .btn-primary:hover {
       background: var(--deep-taupe);
       border-color: var(--deep-taupe);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(122, 98, 85, 0.25);
     }
 
     .btn-secondary {
@@ -272,19 +336,21 @@
       background: transparent;
       color: var(--charcoal);
       font-family: var(--font-sans);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       padding: 1rem 2.25rem;
       border: 1px solid rgba(44, 36, 32, 0.3);
-      transition: border-color var(--transition), background var(--transition);
+      transition: border-color var(--transition), background var(--transition),
+                  transform 0.2s ease;
       cursor: pointer;
     }
 
     .btn-secondary:hover {
       border-color: var(--charcoal);
-      background: rgba(44, 36, 32, 0.04);
+      background: rgba(44, 36, 32, 0.05);
+      transform: translateY(-2px);
     }
 
     /* ==============================
@@ -309,13 +375,13 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 0;
-      border: 1px solid rgba(184, 158, 142, 0.3);
+      border: 1px solid rgba(184, 158, 142, 0.28);
     }
 
     .service-card {
       padding: 2.5rem 2rem;
-      border-right: 1px solid rgba(184, 158, 142, 0.3);
-      border-bottom: 1px solid rgba(184, 158, 142, 0.3);
+      border-right: 1px solid rgba(184, 158, 142, 0.28);
+      border-bottom: 1px solid rgba(184, 158, 142, 0.28);
       transition: background var(--transition);
       position: relative;
       overflow: hidden;
@@ -329,11 +395,11 @@
       bottom: 0; left: 0;
       width: 0; height: 2px;
       background: var(--blush);
-      transition: width 0.4s ease;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .service-card:hover::after { width: 100%; }
-    .service-card:hover { background: rgba(232, 201, 184, 0.08); }
+    .service-card:hover { background: rgba(232, 201, 184, 0.07); }
 
     .service-icon {
       font-size: 1.4rem;
@@ -344,27 +410,120 @@
 
     .service-name {
       font-family: var(--font-serif);
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 400;
       color: var(--charcoal);
       margin-bottom: 0.6rem;
     }
 
     .service-desc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--light-text);
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 1.5rem;
     }
 
     .service-price {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--taupe);
-      border-top: 1px solid rgba(184, 158, 142, 0.3);
+      border-top: 1px solid rgba(184, 158, 142, 0.28);
       padding-top: 1rem;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    /* ==============================
+       MEET THE ARTISTS
+    ============================== */
+    #artists {
+      padding: var(--section-pad);
+      background: var(--warm-white);
+    }
+
+    .artists-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .artists-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .artists-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .artists-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .artist-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--cream);
+      border: 1px solid rgba(184, 158, 142, 0.22);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .artist-card:hover {
+      box-shadow: 0 12px 40px rgba(44, 36, 32, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .artist-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 3px solid var(--blush);
+      flex-shrink: 0;
+    }
+
+    .artist-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .artist-role {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1rem;
+    }
+
+    .artist-divider {
+      width: 30px;
+      height: 1px;
+      background: var(--blush);
+      margin: 0 auto 1rem;
+    }
+
+    .artist-bio {
+      font-size: 0.85rem;
+      color: var(--light-text);
+      line-height: 1.8;
+      max-width: 28ch;
     }
 
     /* ==============================
@@ -372,7 +531,7 @@
     ============================== */
     #portfolio {
       padding: var(--section-pad);
-      background: var(--warm-white);
+      background: var(--cream);
     }
 
     .portfolio-inner {
@@ -389,61 +548,36 @@
       margin-bottom: 3rem;
     }
 
-    .portfolio-note {
-      font-size: 0.75rem;
-      color: var(--taupe);
-      font-style: italic;
-    }
-
     /* Masonry-style grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto;
-      gap: 12px;
+      gap: 10px;
     }
 
     .gallery-item {
       position: relative;
       overflow: hidden;
-      background: var(--blush);
       cursor: pointer;
+      background: var(--blush);
     }
 
-    /* Varying heights for masonry feel */
     .gallery-item:nth-child(1) { aspect-ratio: 4/5; }
-    .gallery-item:nth-child(2) { aspect-ratio: 3/4; grid-row: span 1; }
+    .gallery-item:nth-child(2) { aspect-ratio: 3/4; }
     .gallery-item:nth-child(3) { aspect-ratio: 4/5; }
     .gallery-item:nth-child(4) { aspect-ratio: 3/4; }
     .gallery-item:nth-child(5) { aspect-ratio: 4/5; }
     .gallery-item:nth-child(6) { aspect-ratio: 3/4; }
 
-    .gallery-placeholder {
+    .gallery-item img {
       width: 100%;
       height: 100%;
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      background: linear-gradient(135deg, rgba(232, 201, 184, 0.4) 0%, rgba(184, 158, 142, 0.2) 100%);
-      color: var(--taupe);
-      text-align: center;
-      padding: 1.5rem;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .gallery-placeholder svg {
-      width: 36px;
-      height: 36px;
-      opacity: 0.5;
-    }
-
-    .gallery-placeholder span {
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      opacity: 0.7;
+    .gallery-item:hover img {
+      transform: scale(1.06);
     }
 
     .gallery-overlay {
@@ -456,16 +590,16 @@
       transition: background var(--transition);
     }
 
-    .gallery-item:hover .gallery-overlay { background: rgba(44, 36, 32, 0.3); }
+    .gallery-item:hover .gallery-overlay { background: rgba(44, 36, 32, 0.28); }
 
     .gallery-tag {
-      font-size: 0.6rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--cream);
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
       transition: opacity var(--transition), transform var(--transition);
     }
 
@@ -477,8 +611,63 @@
     @media (max-width: 640px) {
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        gap: 7px;
       }
+    }
+
+    /* ==============================
+       INSTAGRAM CALLOUT
+    ============================== */
+    #instagram-cta {
+      padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+      background: var(--warm-white);
+      border-top: 1px solid rgba(184, 158, 142, 0.2);
+      border-bottom: 1px solid rgba(184, 158, 142, 0.2);
+    }
+
+    .ig-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .ig-icon {
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid var(--blush);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--taupe);
+      margin-bottom: 1.75rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .ig-inner:hover .ig-icon {
+      border-color: var(--deep-taupe);
+      color: var(--deep-taupe);
+    }
+
+    .ig-headline {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .ig-sub {
+      font-size: 0.9rem;
+      color: var(--light-text);
+      line-height: 1.85;
+      max-width: 46ch;
+      margin-bottom: 2rem;
     }
 
     /* ==============================
@@ -507,7 +696,7 @@
       align-items: center;
       gap: 0.75rem;
       background: rgba(250, 248, 245, 0.06);
-      border: 1px solid rgba(232, 201, 184, 0.2);
+      border: 1px solid rgba(232, 201, 184, 0.18);
       padding: 0.75rem 1.5rem;
       margin: 1.5rem auto 3.5rem;
     }
@@ -529,7 +718,7 @@
     .rating-info .stars { font-size: 0.75rem; }
 
     .rating-count {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       letter-spacing: 0.12em;
       color: var(--taupe);
       text-transform: uppercase;
@@ -579,7 +768,7 @@
     }
 
     .reviewer-date {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--taupe);
       letter-spacing: 0.05em;
     }
@@ -587,9 +776,9 @@
     .review-stars { color: var(--gold); font-size: 0.7rem; margin-bottom: 0.75rem; letter-spacing: 0.08em; }
 
     .review-text {
-      font-size: 0.88rem;
-      color: rgba(250, 248, 245, 0.75);
-      line-height: 1.75;
+      font-size: 0.875rem;
+      color: rgba(250, 248, 245, 0.72);
+      line-height: 1.8;
       font-style: italic;
     }
 
@@ -617,8 +806,6 @@
       }
     }
 
-    .location-info { }
-
     .address-block {
       display: flex;
       flex-direction: column;
@@ -636,8 +823,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.68rem;
-      font-weight: 500;
+      font-size: 0.65rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--taupe);
@@ -652,9 +839,7 @@
       border-color: var(--charcoal);
     }
 
-    .phone-block {
-      margin-bottom: 2.5rem;
-    }
+    .phone-block { margin-bottom: 2.5rem; }
 
     .phone-link {
       font-family: var(--font-serif);
@@ -667,9 +852,9 @@
     .phone-link:hover { color: var(--deep-taupe); }
 
     .hours-title {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--taupe);
       margin-bottom: 1.25rem;
@@ -680,9 +865,7 @@
       border-collapse: collapse;
     }
 
-    .hours-table tr:not(:last-child) td {
-      padding-bottom: 0.65rem;
-    }
+    .hours-table tr:not(:last-child) td { padding-bottom: 0.65rem; }
 
     .hours-table td:first-child {
       font-size: 0.82rem;
@@ -698,7 +881,7 @@
 
     .hours-table .today td {
       color: var(--charcoal);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .hours-table .closed td:last-child { color: var(--taupe); }
@@ -737,18 +920,21 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.65rem;
-      font-weight: 500;
+      font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       padding: 0.75rem 1.5rem;
       background: var(--charcoal);
       color: var(--cream);
       margin-top: 0.5rem;
-      transition: background var(--transition);
+      transition: background var(--transition), transform 0.2s ease;
     }
 
-    .map-cta:hover { background: var(--deep-taupe); }
+    .map-cta:hover {
+      background: var(--deep-taupe);
+      transform: translateY(-1px);
+    }
 
     /* ==============================
        FOOTER
@@ -770,9 +956,30 @@
       letter-spacing: 0.05em;
     }
 
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.45);
+      transition: color var(--transition);
+    }
+
+    .footer-ig:hover { color: var(--blush); }
+
     .footer-copy {
-      font-size: 0.68rem;
-      color: rgba(250, 248, 245, 0.35);
+      font-size: 0.65rem;
+      color: rgba(250, 248, 245, 0.3);
       letter-spacing: 0.08em;
     }
 
@@ -791,7 +998,6 @@
 
     @media (max-width: 768px) {
       .mobile-action-bar { display: flex; }
-
       body { padding-bottom: 64px; }
     }
 
@@ -803,8 +1009,8 @@
       gap: 0.5rem;
       padding: 1rem 0.5rem;
       font-family: var(--font-sans);
-      font-size: 0.65rem;
-      font-weight: 500;
+      font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       transition: opacity var(--transition);
@@ -821,20 +1027,6 @@
       background: var(--blush);
       color: var(--charcoal);
     }
-
-    /* ==============================
-       SCROLL ANIMATION
-    ============================== */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
   </style>
 </head>
 <body>
@@ -846,6 +1038,7 @@
     <span class="nav-logo">Demure Salon</span>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
+      <li><a href="#artists">Artists</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#location">Visit Us</a></li>
@@ -854,25 +1047,34 @@
   </nav>
 
   <!-- ==============================
-       HERO
+       HERO — split screen
   ============================== -->
   <section id="hero">
-    <p class="hero-eyebrow">Grand Rapids, Michigan</p>
-    <h1 class="hero-headline">Where <em>beauty</em> feels effortless.</h1>
-    <p class="hero-sub">Expert color, cuts, and styling tailored to you — at Grand Rapids' most beloved neighborhood salon.</p>
-    <div class="hero-rating">
-      <span class="stars">★★★★★</span>
-      <span>5.0 · 50 Google Reviews</span>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Grand Rapids, Michigan</p>
+      <h1 class="hero-headline">Where <em>beauty</em> feels effortless.</h1>
+      <p class="hero-sub">Expert color, cuts, and styling tailored to you — at Grand Rapids' most beloved neighborhood salon.</p>
+      <div class="hero-rating">
+        <span class="stars">★★★★★</span>
+        <span>5.0 · 50 Google Reviews</span>
+      </div>
+      <div class="hero-actions">
+        <a href="tel:6167192629" class="btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.18 2 2 0 012.09.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.42a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call to Book
+        </a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="btn-secondary" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
     </div>
-    <div class="hero-actions">
-      <a href="tel:6167192629" class="btn-primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.18 2 2 0 012.09.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.42a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        Call to Book
-      </a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="btn-secondary" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Get Directions
-      </a>
+    <div class="hero-image-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80"
+        alt="Demure Salon interior with styling chairs and mirrors"
+        loading="eager"
+      />
     </div>
   </section>
 
@@ -889,29 +1091,73 @@
       </div>
 
       <div class="services-grid">
-        <div class="service-card fade-up">
+        <div class="service-card fade-up" style="--delay: 0.08s">
           <span class="service-icon">✂</span>
           <h3 class="service-name">Haircuts</h3>
           <p class="service-desc">Precision cuts for all hair types — from classic trims to transformative new styles. Curly hair specialists on staff.</p>
-          <p class="service-price">Starting at $XX</p>
+          <p class="service-price">Pricing varies by stylist. Call for a consultation.</p>
         </div>
-        <div class="service-card fade-up">
+        <div class="service-card fade-up" style="--delay: 0.18s">
           <span class="service-icon">◑</span>
           <h3 class="service-name">Color &amp; Balayage</h3>
           <p class="service-desc">Seamless color, sun-kissed balayage, vivid fashion shades, and corrective color done right the first time.</p>
-          <p class="service-price">Starting at $XX</p>
+          <p class="service-price">Pricing varies by stylist. Call for a consultation.</p>
         </div>
-        <div class="service-card fade-up">
+        <div class="service-card fade-up" style="--delay: 0.28s">
           <span class="service-icon">✦</span>
           <h3 class="service-name">Styling</h3>
           <p class="service-desc">Blowouts, braids, updos, and special occasion looks designed to turn heads and make you feel your best.</p>
-          <p class="service-price">Starting at $XX</p>
+          <p class="service-price">Pricing varies by stylist. Call for a consultation.</p>
         </div>
-        <div class="service-card fade-up">
+        <div class="service-card fade-up" style="--delay: 0.38s">
           <span class="service-icon">◈</span>
           <h3 class="service-name">Treatments</h3>
           <p class="service-desc">Deep conditioning, Brazilian blowouts, scalp treatments, and keratin services for healthy, luminous hair.</p>
-          <p class="service-price">Starting at $XX</p>
+          <p class="service-price">Pricing varies by stylist. Call for a consultation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       MEET THE ARTISTS
+  ============================== -->
+  <section id="artists">
+    <div class="artists-inner">
+      <div class="artists-header fade-up">
+        <span class="section-label">The Team</span>
+        <h2 class="section-title">The artists behind<br/><em>the chair.</em></h2>
+        <div class="divider" style="margin: 1.5rem auto;"></div>
+        <p class="section-subtitle">Two stylists. One shared belief: that every client deserves to leave feeling like the best version of themselves.</p>
+      </div>
+
+      <div class="artists-grid">
+        <div class="artist-card fade-up" style="--delay: 0.1s">
+          <div class="artist-photo">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&h=400&q=80"
+              alt="Liz, Founder and Color Specialist at Demure Salon"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="artist-name">Liz</h3>
+          <p class="artist-role">Founder &amp; Color Specialist</p>
+          <div class="artist-divider"></div>
+          <p class="artist-bio">With over a decade behind the chair, Liz built Demure around the belief that great color should feel natural, effortless, and entirely yours.</p>
+        </div>
+
+        <div class="artist-card fade-up" style="--delay: 0.22s">
+          <div class="artist-photo">
+            <img
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&h=400&q=80"
+              alt="Lillie, Styling and Precision Cuts at Demure Salon"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="artist-name">Lillie</h3>
+          <p class="artist-role">Styling &amp; Precision Cuts</p>
+          <div class="artist-divider"></div>
+          <p class="artist-bio">Known for her exceptional eye for shape and texture, Lillie crafts cuts that move beautifully — and work for every hair type and lifestyle.</p>
         </div>
       </div>
     </div>
@@ -927,70 +1173,96 @@
           <span class="section-label">Our Work</span>
           <h2 class="section-title">The art<br/>of beautiful hair.</h2>
         </div>
-        <span class="portfolio-note">Replace placeholders with your photos</span>
       </div>
 
       <div class="gallery-grid">
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 1</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.05s">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
+            alt="Balayage hair transformation"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Balayage</span>
           </div>
         </div>
 
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 2</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.12s">
+          <img
+            src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80"
+            alt="Color and cut styling session"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Color &amp; Cut</span>
           </div>
         </div>
 
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 3</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.19s">
+          <img
+            src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80"
+            alt="Curly hair specialist cut"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Curly Cut</span>
           </div>
         </div>
 
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 4</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.08s">
+          <img
+            src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80"
+            alt="Luxury hair styling"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Styling</span>
           </div>
         </div>
 
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 5</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.16s">
+          <img
+            src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80"
+            alt="Blonde highlights and gloss treatment"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Highlights</span>
           </div>
         </div>
 
-        <div class="gallery-item fade-up">
-          <div class="gallery-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Photo Placeholder 6</span>
-          </div>
+        <div class="gallery-item fade-up" style="--delay: 0.24s">
+          <img
+            src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=800&q=80"
+            alt="Full hair transformation"
+            loading="lazy"
+          />
           <div class="gallery-overlay">
             <span class="gallery-tag">Transformation</span>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       INSTAGRAM CALLOUT
+  ============================== -->
+  <section id="instagram-cta">
+    <div class="ig-inner fade-up">
+      <div class="ig-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <h2 class="ig-headline">Follow us on Instagram</h2>
+      <p class="ig-sub">Daily transformations, style inspo, and open appointment slots — all on our feed. Come see what we've been creating.</p>
+      <a href="https://www.instagram.com/" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @DemureSalon
+      </a>
     </div>
   </section>
 
@@ -1012,7 +1284,7 @@
       </div>
 
       <div class="reviews-grid">
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.06s">
           <div class="review-header">
             <div class="reviewer-avatar">J</div>
             <div>
@@ -1024,7 +1296,7 @@
           <p class="review-text">"This place is so cute! Lillie was so friendly and stylish so I had confidence that she would give me a trendy cut. Absolutely love it here!"</p>
         </div>
 
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.14s">
           <div class="review-header">
             <div class="reviewer-avatar">G</div>
             <div>
@@ -1036,7 +1308,7 @@
           <p class="review-text">"Every time I leave Demure I feel like a thousand bucks!! Always greeted right when I walk in, very welcoming. Nothing bad to say about this salon. Will be back and back again!!"</p>
         </div>
 
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.22s">
           <div class="review-header">
             <div class="reviewer-avatar">L</div>
             <div>
@@ -1048,7 +1320,7 @@
           <p class="review-text">"Love this place! I have curly hair and have struggled with finding a good place to get it cut — I found it here! Everyone was super nice and helpful."</p>
         </div>
 
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.06s">
           <div class="review-header">
             <div class="reviewer-avatar">I</div>
             <div>
@@ -1060,7 +1332,7 @@
           <p class="review-text">"I brought my brother over for a haircut before his wedding — the haircut was very clean and neatly done. It's hard to find someone who can cut Asian hair as well as Lillie does!"</p>
         </div>
 
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.14s">
           <div class="review-header">
             <div class="reviewer-avatar">A</div>
             <div>
@@ -1072,7 +1344,7 @@
           <p class="review-text">"Liz is my stylist — I have been going to her for years and followed her when she opened Demure Salon. She is so personable and has always done an outstanding job. She truly listens."</p>
         </div>
 
-        <div class="review-card fade-up">
+        <div class="review-card fade-up" style="--delay: 0.22s">
           <div class="review-header">
             <div class="reviewer-avatar">R</div>
             <div>
@@ -1124,7 +1396,7 @@
         </table>
       </div>
 
-      <div class="fade-up">
+      <div class="fade-up" style="--delay: 0.12s">
         <div class="map-container">
           <div class="map-placeholder">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1144,7 +1416,13 @@
   ============================== -->
   <footer>
     <span class="footer-logo">Demure Salon</span>
-    <span class="footer-copy">© 2025 Demure Salon · 5286 Plainfield Ave NE, Grand Rapids, MI</span>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/" class="footer-ig" target="_blank" rel="noopener" aria-label="Demure Salon on Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @DemureSalon
+      </a>
+      <span class="footer-copy">© 2025 Demure Salon · Grand Rapids, MI</span>
+    </div>
   </footer>
 
   <!-- ==============================
