@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demure Salon — 5-star hair salon on Plainfield Ave in Grand Rapids, MI. Expert cuts, color, balayage, and styling. Call to book today." />
+  <title>Demure Salon | Grand Rapids, MI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==============================
+       RESET & BASE
+    ============================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #faf8f5;
+      --warm-white: #f5f0ea;
+      --blush:      #e8c9b8;
+      --taupe:      #b89e8e;
+      --deep-taupe: #7a6255;
+      --charcoal:   #2c2420;
+      --gold:       #c9a96e;
+      --text:       #3a2e28;
+      --light-text: #7a6a60;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Jost', system-ui, sans-serif;
+
+      --section-pad: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+      --radius: 2px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ==============================
+       UTILITY
+    ============================== */
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--light-text);
+      max-width: 42ch;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--blush);
+      margin: 1.5rem 0;
+    }
+
+    /* ==============================
+       NAV
+    ============================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184, 158, 142, 0.2);
+      transition: box-shadow var(--transition);
+    }
+
+    nav.scrolled { box-shadow: 0 2px 24px rgba(44, 36, 32, 0.06); }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light-text);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .nav-cta {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ==============================
+       HERO
+    ============================== */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem clamp(1.25rem, 5vw, 4rem) 5rem;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 201, 184, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201, 169, 110, 0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: 1.05;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+      max-width: 14ch;
+      position: relative;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--deep-taupe);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--light-text);
+      max-width: 42ch;
+      margin-bottom: 0.6rem;
+      position: relative;
+    }
+
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+      margin-bottom: 2.75rem;
+      position: relative;
+    }
+
+    .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.05em; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.25rem;
+      border: 1px solid var(--charcoal);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--deep-taupe);
+      border-color: var(--deep-taupe);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.25rem;
+      border: 1px solid rgba(44, 36, 32, 0.3);
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--charcoal);
+      background: rgba(44, 36, 32, 0.04);
+    }
+
+    /* ==============================
+       SERVICES
+    ============================== */
+    #services {
+      padding: var(--section-pad);
+      background: var(--cream);
+    }
+
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      max-width: 480px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      border: 1px solid rgba(184, 158, 142, 0.3);
+    }
+
+    .service-card {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid rgba(184, 158, 142, 0.3);
+      border-bottom: 1px solid rgba(184, 158, 142, 0.3);
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:last-child { border-right: none; }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--blush);
+      transition: width 0.4s ease;
+    }
+
+    .service-card:hover::after { width: 100%; }
+    .service-card:hover { background: rgba(232, 201, 184, 0.08); }
+
+    .service-icon {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      display: block;
+      color: var(--taupe);
+    }
+
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--light-text);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-price {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      border-top: 1px solid rgba(184, 158, 142, 0.3);
+      padding-top: 1rem;
+    }
+
+    /* ==============================
+       PORTFOLIO / GALLERY
+    ============================== */
+    #portfolio {
+      padding: var(--section-pad);
+      background: var(--warm-white);
+    }
+
+    .portfolio-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .portfolio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .portfolio-note {
+      font-size: 0.75rem;
+      color: var(--taupe);
+      font-style: italic;
+    }
+
+    /* Masonry-style grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--blush);
+      cursor: pointer;
+    }
+
+    /* Varying heights for masonry feel */
+    .gallery-item:nth-child(1) { aspect-ratio: 4/5; }
+    .gallery-item:nth-child(2) { aspect-ratio: 3/4; grid-row: span 1; }
+    .gallery-item:nth-child(3) { aspect-ratio: 4/5; }
+    .gallery-item:nth-child(4) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(5) { aspect-ratio: 4/5; }
+    .gallery-item:nth-child(6) { aspect-ratio: 3/4; }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(232, 201, 184, 0.4) 0%, rgba(184, 158, 142, 0.2) 100%);
+      color: var(--taupe);
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .gallery-placeholder svg {
+      width: 36px;
+      height: 36px;
+      opacity: 0.5;
+    }
+
+    .gallery-placeholder span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 36, 32, 0);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      transition: background var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay { background: rgba(44, 36, 32, 0.3); }
+
+    .gallery-tag {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .gallery-item:hover .gallery-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+    }
+
+    /* ==============================
+       REVIEWS
+    ============================== */
+    #reviews {
+      padding: var(--section-pad);
+      background: var(--charcoal);
+    }
+
+    .reviews-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .reviews-header .section-label { color: var(--taupe); }
+    .reviews-header .section-title { color: var(--cream); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(250, 248, 245, 0.06);
+      border: 1px solid rgba(232, 201, 184, 0.2);
+      padding: 0.75rem 1.5rem;
+      margin: 1.5rem auto 3.5rem;
+    }
+
+    .rating-number {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .rating-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .rating-info .stars { font-size: 0.75rem; }
+
+    .rating-count {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--taupe);
+      text-transform: uppercase;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .review-card {
+      background: rgba(44, 36, 32, 1);
+      padding: 2rem 1.75rem;
+      transition: background var(--transition);
+    }
+
+    .review-card:hover { background: rgba(58, 46, 40, 1); }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .reviewer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--deep-taupe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.3;
+    }
+
+    .reviewer-date {
+      font-size: 0.65rem;
+      color: var(--taupe);
+      letter-spacing: 0.05em;
+    }
+
+    .review-stars { color: var(--gold); font-size: 0.7rem; margin-bottom: 0.75rem; letter-spacing: 0.08em; }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(250, 248, 245, 0.75);
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    /* ==============================
+       LOCATION & HOURS
+    ============================== */
+    #location {
+      padding: var(--section-pad);
+      background: var(--cream);
+    }
+
+    .location-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .location-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .location-info { }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .address-line {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .address-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-top: 0.75rem;
+      border-bottom: 1px solid rgba(184, 158, 142, 0.4);
+      padding-bottom: 0.2rem;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .address-link:hover {
+      color: var(--charcoal);
+      border-color: var(--charcoal);
+    }
+
+    .phone-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .phone-link {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      transition: color var(--transition);
+    }
+
+    .phone-link:hover { color: var(--deep-taupe); }
+
+    .hours-title {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1.25rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr:not(:last-child) td {
+      padding-bottom: 0.65rem;
+    }
+
+    .hours-table td:first-child {
+      font-size: 0.82rem;
+      color: var(--light-text);
+      width: 50%;
+    }
+
+    .hours-table td:last-child {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .hours-table .today td {
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    .hours-table .closed td:last-child { color: var(--taupe); }
+
+    .map-container {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--warm-white);
+      border: 1px solid rgba(184, 158, 142, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--taupe);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .map-placeholder svg { opacity: 0.4; }
+
+    .map-placeholder p {
+      font-size: 0.78rem;
+      color: var(--light-text);
+      line-height: 1.6;
+    }
+
+    .map-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      background: var(--charcoal);
+      color: var(--cream);
+      margin-top: 0.5rem;
+      transition: background var(--transition);
+    }
+
+    .map-cta:hover { background: var(--deep-taupe); }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    footer {
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: rgba(250, 248, 245, 0.7);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-copy {
+      font-size: 0.68rem;
+      color: rgba(250, 248, 245, 0.35);
+      letter-spacing: 0.08em;
+    }
+
+    /* ==============================
+       STICKY MOBILE BAR
+    ============================== */
+    .mobile-action-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      box-shadow: 0 -4px 24px rgba(44, 36, 32, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-action-bar { display: flex; }
+
+      body { padding-bottom: 64px; }
+    }
+
+    .mobile-action-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: opacity var(--transition);
+    }
+
+    .mobile-action-bar a:active { opacity: 0.8; }
+
+    .mobile-bar-call {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .mobile-bar-directions {
+      background: var(--blush);
+      color: var(--charcoal);
+    }
+
+    /* ==============================
+       SCROLL ANIMATION
+    ============================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==============================
+       NAV
+  ============================== -->
+  <nav id="site-nav">
+    <span class="nav-logo">Demure Salon</span>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Visit Us</a></li>
+    </ul>
+    <a href="tel:6167192629" class="nav-cta">Call to Book</a>
+  </nav>
+
+  <!-- ==============================
+       HERO
+  ============================== -->
+  <section id="hero">
+    <p class="hero-eyebrow">Grand Rapids, Michigan</p>
+    <h1 class="hero-headline">Where <em>beauty</em> feels effortless.</h1>
+    <p class="hero-sub">Expert color, cuts, and styling tailored to you — at Grand Rapids' most beloved neighborhood salon.</p>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span>5.0 · 50 Google Reviews</span>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:6167192629" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.18 2 2 0 012.09.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.42a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call to Book
+      </a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="btn-secondary" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </section>
+
+  <!-- ==============================
+       SERVICES
+  ============================== -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header fade-up">
+        <span class="section-label">What We Offer</span>
+        <h2 class="section-title">Crafted for every<br/>hair story.</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Each service is performed with intention, using premium products and techniques tailored to your hair's unique needs.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <span class="service-icon">✂</span>
+          <h3 class="service-name">Haircuts</h3>
+          <p class="service-desc">Precision cuts for all hair types — from classic trims to transformative new styles. Curly hair specialists on staff.</p>
+          <p class="service-price">Starting at $XX</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-icon">◑</span>
+          <h3 class="service-name">Color &amp; Balayage</h3>
+          <p class="service-desc">Seamless color, sun-kissed balayage, vivid fashion shades, and corrective color done right the first time.</p>
+          <p class="service-price">Starting at $XX</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-icon">✦</span>
+          <h3 class="service-name">Styling</h3>
+          <p class="service-desc">Blowouts, braids, updos, and special occasion looks designed to turn heads and make you feel your best.</p>
+          <p class="service-price">Starting at $XX</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-icon">◈</span>
+          <h3 class="service-name">Treatments</h3>
+          <p class="service-desc">Deep conditioning, Brazilian blowouts, scalp treatments, and keratin services for healthy, luminous hair.</p>
+          <p class="service-price">Starting at $XX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       PORTFOLIO
+  ============================== -->
+  <section id="portfolio">
+    <div class="portfolio-inner">
+      <div class="portfolio-header fade-up">
+        <div>
+          <span class="section-label">Our Work</span>
+          <h2 class="section-title">The art<br/>of beautiful hair.</h2>
+        </div>
+        <span class="portfolio-note">Replace placeholders with your photos</span>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 1</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Balayage</span>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 2</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Color &amp; Cut</span>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 3</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Curly Cut</span>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 4</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Styling</span>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 5</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Highlights</span>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-up">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo Placeholder 6</span>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Transformation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       REVIEWS
+  ============================== -->
+  <section id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-header fade-up">
+        <span class="section-label">Client Love</span>
+        <h2 class="section-title">What our guests say.</h2>
+        <div class="rating-badge">
+          <span class="rating-number">5.0</span>
+          <div class="rating-info">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">50 Reviews on Google</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">J</div>
+            <div>
+              <p class="reviewer-name">Judy Kwon</p>
+              <p class="reviewer-date">2 years ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"This place is so cute! Lillie was so friendly and stylish so I had confidence that she would give me a trendy cut. Absolutely love it here!"</p>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">G</div>
+            <div>
+              <p class="reviewer-name">Guadalupe Fox</p>
+              <p class="reviewer-date">4 years ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"Every time I leave Demure I feel like a thousand bucks!! Always greeted right when I walk in, very welcoming. Nothing bad to say about this salon. Will be back and back again!!"</p>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">L</div>
+            <div>
+              <p class="reviewer-name">Lilyana Hardenburgh</p>
+              <p class="reviewer-date">10 months ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"Love this place! I have curly hair and have struggled with finding a good place to get it cut — I found it here! Everyone was super nice and helpful."</p>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">I</div>
+            <div>
+              <p class="reviewer-name">Isaac &amp; Judy Chen</p>
+              <p class="reviewer-date">1 year ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"I brought my brother over for a haircut before his wedding — the haircut was very clean and neatly done. It's hard to find someone who can cut Asian hair as well as Lillie does!"</p>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">A</div>
+            <div>
+              <p class="reviewer-name">Andrea Nezwek</p>
+              <p class="reviewer-date">4 years ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"Liz is my stylist — I have been going to her for years and followed her when she opened Demure Salon. She is so personable and has always done an outstanding job. She truly listens."</p>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-header">
+            <div class="reviewer-avatar">R</div>
+            <div>
+              <p class="reviewer-name">Reed Sarniak</p>
+              <p class="reviewer-date">10 months ago</p>
+            </div>
+          </div>
+          <p class="review-stars">★★★★★</p>
+          <p class="review-text">"My favorite hair salon. Such an amazing atmosphere with the friendliest workers. I won't go anywhere else."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       LOCATION & HOURS
+  ============================== -->
+  <section id="location">
+    <div class="location-inner">
+      <div class="location-info fade-up">
+        <span class="section-label">Find Us</span>
+        <h2 class="section-title">Visit the salon.</h2>
+        <div class="divider"></div>
+
+        <div class="phone-block">
+          <a href="tel:6167192629" class="phone-link">(616) 719-2629</a>
+        </div>
+
+        <div class="address-block">
+          <span class="address-line">5286 Plainfield Ave NE</span>
+          <span class="address-line">Grand Rapids, MI 49525</span>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="address-link" target="_blank" rel="noopener">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open in Google Maps
+          </a>
+        </div>
+
+        <p class="hours-title">Hours of Operation</p>
+        <table class="hours-table" aria-label="Salon hours">
+          <tbody>
+            <tr><td>Monday</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td>Thursday</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td>Friday</td><td>9:00 AM – 5:00 PM</td></tr>
+            <tr><td>Saturday</td><td>8:00 AM – 4:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fade-up">
+        <div class="map-container">
+          <div class="map-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>5286 Plainfield Ave NE<br/>Grand Rapids, MI 49525</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="map-cta" target="_blank" rel="noopener">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+  <footer>
+    <span class="footer-logo">Demure Salon</span>
+    <span class="footer-copy">© 2025 Demure Salon · 5286 Plainfield Ave NE, Grand Rapids, MI</span>
+  </footer>
+
+  <!-- ==============================
+       STICKY MOBILE BAR
+  ============================== -->
+  <div class="mobile-action-bar" role="navigation" aria-label="Quick actions">
+    <a href="tel:6167192629" class="mobile-bar-call">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.1 2.18 2 2 0 012.09.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.42a2 2 0 012.11.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call to Book
+    </a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=5286+Plainfield+Ave+NE+Grand+Rapids+MI+49525" class="mobile-bar-directions" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Get Directions
+    </a>
+  </div>
+
+  <!-- ==============================
+       MINIMAL JS
+  ============================== -->
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Fade-up on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
