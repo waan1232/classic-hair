@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: demure-salon
+    env: static
+    staticPublishPath: .
+    buildCommand: ""
+    pullRequestPreviewsEnabled: false
+    headers:
+      # Prevent clickjacking
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+
+      # Block MIME-type sniffing
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+      # Control referrer information
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+      # Enforce HTTPS for 1 year
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000; includeSubDomains; preload"
+
+      # Restrict browser feature access
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
+      # Content Security Policy
+      # - default-src 'self'          → only load resources from same origin by default
+      # - style-src 'unsafe-inline'   → required for the <style> block; Google Fonts stylesheet
+      # - font-src                    → Google Fonts CDN for webfonts only
+      # - script-src 'self'           → JS from same origin only (app.js); no inline scripts
+      # - img-src 'self' data: https: → local images + data URIs + any HTTPS image host
+      # - connect-src 'none'          → no XHR/fetch/websocket (static site, none needed)
+      # - frame-src 'none'            → no iframes embedded in the page
+      # - frame-ancestors 'none'      → page cannot be framed by anyone (replaces X-Frame-Options)
+      # - base-uri 'self'             → prevent base-tag hijacking
+      # - form-action 'none'          → no forms on the page submit anywhere
+      # - object-src 'none'           → block Flash/plugins
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https:; connect-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none';"
+
+    routes:
+      # Send all unmatched paths to index.html (SPA-style fallback)
+      - type: rewrite
+        source: /*
+        destination: /index.html
